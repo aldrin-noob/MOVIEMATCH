@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOVIEMATCH</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+
+    }
+
+    body {
+      background-color: #f5f5f5;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #111;
+      color: white;
+      padding: 15px 40px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-container input {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: none;
+      width: 250px;
+    }
+
+    .search-container button {
+      background-color: #007bff;
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: bold;
+    }
+
+    nav a.active,
+    nav a:hover {
+      color: #007bff;
+    }
+
+    main {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .welcome {
+      font-size: 32px;
+      font-weight: bold;
+      color: #111;
+      margin-bottom: 20px;
+    }
+
+    .intro {
+      font-size: 16px;
+      color: #444;
+      max-width: 800px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .highlight {
+      color: #007bff;
+      font-weight: bold;
+    }
+
+    .movie-display {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .movie-card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .movie-card img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .movie-info {
+      margin-top: 10px;
+    }
+
+    .movie-info h3 {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .movie-info p {
+      font-size: 14px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MOVIEMATCH🎬</div>
+    <div class="search-container">
+      <input type="text" id="movieInput" placeholder="Search movies..." />
+      <button id="searchBtn">Search</button>
+    </div>
+    <nav>
+      <a href="#" class="active">HOME</a>
+      <a href="movie.html">MOVIES</a>
+      <a href="toppicks.html">TOP PICKS</a>
+      <a href="about.html">ABOUT US</a>
+      <a href="login.html">LOGIN</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="welcome">🎬 Welcome to MovieMatch! 🍿</h1>
+    <p class="intro">
+      At <span class="highlight">MovieMatch</span>, we bring the world of cinema right to your screen.  
+      Discover your next favorite film, explore timeless classics, and stay updated on trending releases — 
+      all in one place. Whether you're into heart-pounding thrillers, romantic stories, or epic adventures,  
+      we’ll help you find the perfect match for your movie mood.
+    </p>
+
+    <p class="intro">
+      Just type a movie title in the search bar above, and let MovieMatch do the rest.  
+      Sit back, grab your popcorn, and start exploring today!
+    </p>
+
+    <div id="movieDisplay" class="movie-display"></div>
+  </main>
+
+  <script>
+   
+    const apiKey = "thewdb";
+
+    document.getElementById("searchBtn").addEventListener("click", fetchMovie);
+    document.getElementById("movieInput").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") fetchMovie();
+    });
+
+    async function fetchMovie() {
+      const title = document.getElementById("movieInput").value.trim();
+      const display = document.getElementById("movieDisplay");
+      const welcome = document.querySelector(".welcome");
+      const introText = document.querySelectorAll(".intro");
+      display.innerHTML = "";
+
+  
+      if (title) {
+        welcome.style.display = "none";
+        introText.forEach(p => p.style.display = "none");
+      } else {
+        welcome.style.display = "block";
+        introText.forEach(p => p.style.display = "block");
+        display.innerHTML = "<p>Please enter a movie title.</p>";
+        return;
+      }
+
+      const url = `https://www.omdbapi.com/?s=${encodeURIComponent(title)}&apikey=${apiKey}`;
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.Response === "False") {
+          display.innerHTML = "<p>Movie not found. Try another title.</p>";
+          return;
+        }
+
+        display.innerHTML = data.Search.map(movie => `
+          <div class="movie-card">
+            <img src="${movie.Poster !== "N/A" ? movie.Poster : "https://via.placeholder.com/300x450"}" alt="${movie.Title}" />
+            <div class="movie-info">
+              <h3>${movie.Title}</h3>
+              <p><strong>Year:</strong> ${movie.Year}</p>
+            </div>
+          </div>
+        `).join("");
+
+      } catch (error) {
+        display.innerHTML = "<p>Error fetching data. Please try again later.</p>";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Sign Up - Movies For You</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+  <header>
+    <div class="logo">MOVIEMATCH🎬</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="movie.html">MOVIES</a></li>
+        <li><a href="toppicks.html">TOP PICKS</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="login-signup.html" class="active">LOGIN</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="form-container">
+      <div class="form-box">
+        <h2 id="form-title">Login</h2>
+
+        
+        <form id="loginForm" action="login.php" method="POST">
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" placeholder="Enter your email" required>
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn">Login</button>
+          <p class="switch">Don’t have an account? <a href="#" id="showSignup">Sign up</a></p>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="signupForm" style="display:none;" action="signup.php" method="POST">
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your full name" required>
+          </div>
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" placeholder="Enter your email" required>
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" placeholder="Create a password" required>
+          </div>
+          <button type="submit" class="btn">Sign Up</button>
+          <p class="switch">Already have an account? <a href="#" id="showLogin">Login</a></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const formTitle = document.getElementById('form-title');
+    const showSignup = document.getElementById('showSignup');
+    const showLogin = document.getElementById('showLogin');
+
+    showSignup.addEventListener('click', (e) => {
+      e.preventDefault();
+      loginForm.style.display = 'none';
+      signupForm.style.display = 'block';
+      formTitle.textContent = 'Sign Up';
+    });
+
+    showLogin.addEventListener('click', (e) => {
+      e.preventDefault();
+      signupForm.style.display = 'none';
+      loginForm.style.display = 'block';
+      formTitle.textContent = 'Login';
+    });
+  </script>
+</body>
+</html>
+

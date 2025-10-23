@@ -1,0 +1,147 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  
+}
+
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+ background-color:rgb(31, 29, 29);
+  padding: 15px 40px;
+  border-bottom: 2px solid #ddd;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 20px;
+  color:white;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color:white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a.active,
+nav a:hover {
+  color: #0078ff;
+}
+
+
+body {
+  background-color:white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.form-container {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  text-align: center;
+}
+
+.form-box h2 {
+  color: black;
+  margin-bottom: 20px;
+}
+
+
+.input-group {
+  text-align: left;
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  font-size: 14px;
+  color: #333;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+  border-color: #0078ff;
+}
+
+
+.btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #0078ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #005fcc;
+}
+
+
+.switch {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #333;
+}
+
+.switch a {
+  color: #0078ff;
+  text-decoration: none;
+}
+
+.switch a:hover {
+  text-decoration: underline;
+}
+
+
+@media (max-width: 480px) {
+  header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-container {
+    width: 90%;
+    padding: 20px;
+  }
+}
